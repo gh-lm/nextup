@@ -168,12 +168,11 @@ def _register_context(app):
 
     @app.context_processor
     def inject():
-        accent, theme = "brand", "grey"
+        accent = "brand"
         try:
             accent = secretstore.get("accent", "brand") or "brand"
-            theme = secretstore.get("theme", "grey") or "grey"
         except Exception:
-            app.logger.exception("Could not read the colour settings; using the defaults")
+            app.logger.exception("Could not read the accent colour; using the default")
         notes = []
         for category, message in get_flashed_messages(with_categories=True):
             kind, _, panel = (category or "info").partition(":")
@@ -184,6 +183,5 @@ def _register_context(app):
             "notes": notes,
             "user": current_user() if session.get("logged_in") else None,
             "accent": accent,
-            "theme": theme,
             "today": clock.today_date(),
         }

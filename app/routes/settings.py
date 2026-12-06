@@ -29,11 +29,6 @@ ACCENTS = [
     ("blue_grey", "Blue grey", "#607c8b"),
 ]
 
-BACKGROUNDS = [
-    ("grey", "Grey"), ("black", "Black"), ("brown", "Brown"), ("navy", "Navy"),
-    ("light", "Light"), ("white", "White"), ("cream", "Cream"),
-]
-
 def _country_choices():
     if not secretstore.has("tmdb_api_key"):
         return []
@@ -76,7 +71,6 @@ def index():
         country=tmdb.country(),
         countries=_country_choices(),
         accents=ACCENTS,
-        backgrounds=BACKGROUNDS,
         last_sync=sync.last_run(),
         syncing=sync.is_running(),
         stats=stats,
@@ -135,14 +129,6 @@ def save_accent():
     accent = request.form.get("accent", "brand")
     if accent in {row[0] for row in ACCENTS}:
         secretstore.set("accent", accent)
-    return redirect(url_for("settings.index", _anchor="accent"))
-
-@bp.route("/settings/theme", methods=["POST"])
-@login_required
-def save_theme():
-    theme = request.form.get("theme")
-    if theme in {row[0] for row in BACKGROUNDS}:
-        secretstore.set("theme", theme)
     return redirect(url_for("settings.index", _anchor="accent"))
 
 @bp.route("/settings/sync", methods=["POST"])

@@ -92,26 +92,3 @@ def test_cast_and_details_are_the_same_size_with_tops_level():
     even = declarations(CSS, ".split-even")
     assert even["grid-template-columns"] == "1fr 1fr" and even["align-items"] == "stretch"
     assert declarations(CSS, ".split > .panel")["margin-top"] == "0"
-
-def test_every_background_keeps_its_text_readable():
-    import re
-
-    from pagebits import contrast
-
-    def colours(block):
-        return dict(COLOUR.findall(block))
-
-    base = colours(declarations_text(":root"))
-    light = colours(re.search(r':root\[data-theme="light"\], [^{]*\{([^}]*)\}', CSS).group(1))
-    failures = []
-    for name, mode in (("grey", None), ("black", None), ("brown", None), ("navy", None),
-                       ("light", light), ("white", light), ("cream", light)):
-        theme = dict(base)
-        theme.update(mode or {})
-        if name != "grey":
-            theme.update(colours(re.search(rf'(?m)^:root\[data-theme="{name}"\]\s*\{{([^}}]*)\}}', CSS).group(1)))
-        for fg in ("--fg", "--muted-fg", "--link", "--danger", "--warning"):
-            for bg in ("--bg", "--panel", "--muted"):
-                if contrast(theme[fg], theme[bg]) < 4.5:
-                    failures.append(f"{name} {fg} on {bg}: {contrast(theme[fg], theme[bg]):.2f}")
-    assert not failures, failures

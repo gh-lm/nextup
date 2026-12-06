@@ -135,9 +135,6 @@
       var accent = page.documentElement.getAttribute('data-accent');
       if (accent === null) { document.documentElement.removeAttribute('data-accent'); }
       else { document.documentElement.setAttribute('data-accent', accent); }
-      var theme = page.documentElement.getAttribute('data-theme');
-      if (theme === null) { document.documentElement.removeAttribute('data-theme'); }
-      else { document.documentElement.setAttribute('data-theme', theme); }
       panel.innerHTML = fresh.innerHTML;
       hideSaveButtons(panel);
       armConfirms(panel);
@@ -175,59 +172,6 @@
         var form = document.getElementById('clock-form');
         if (form) { rememberPage(); form.submit(); }
       }
-    });
-  }
-
-  var quick = document.getElementById('quick');
-  var quickBox = document.getElementById('q');
-  if (quick && quickBox && window.fetch) {
-    var quickTicket = 0;
-    var quickTimer = null;
-
-    var fill = function (list, items) {
-      items.forEach(function (item) {
-        var link = document.createElement('a');
-        link.href = item.url;
-        link.textContent = item.title;
-        list.appendChild(link);
-      });
-    };
-
-    var showQuick = function (data) {
-      quick.textContent = '';
-      if (data.titles.length) { fill(quick, data.titles); }
-      if (data.titles.length && data.notes.length) { quick.appendChild(document.createElement('hr')); }
-      if (data.notes.length) { fill(quick, data.notes); }
-      if (!data.titles.length && !data.notes.length) {
-        var none = document.createElement('p');
-        none.textContent = 'No matches';
-        quick.appendChild(none);
-      }
-      quick.hidden = false;
-    };
-
-    var askQuick = function () {
-      var term = quickBox.value.trim();
-      quickTicket += 1;
-      var ticket = quickTicket;
-      if (!term) { quick.hidden = true; return; }
-      window.fetch(quick.dataset.url + '?q=' + encodeURIComponent(term), { credentials: 'same-origin' })
-        .then(function (response) { return response.ok ? response.json() : null; })
-        .then(function (data) { if (data && ticket === quickTicket) { showQuick(data); } })
-        .catch(function () { quick.hidden = true; });
-    };
-
-    quickBox.addEventListener('input', function () {
-      window.clearTimeout(quickTimer);
-      quickTimer = window.setTimeout(askQuick, 150);
-    });
-    quickBox.addEventListener('focus', askQuick);
-    quickBox.addEventListener('click', askQuick);
-    document.addEventListener('click', function (event) {
-      if (!quick.hidden && !event.target.closest('.searchbox')) { quick.hidden = true; }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !quick.hidden) { quick.hidden = true; quickBox.focus(); }
     });
   }
 

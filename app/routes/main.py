@@ -1,7 +1,7 @@
 import calendar as pycalendar
 from datetime import date, timedelta
 
-from flask import Blueprint, jsonify, render_template, request, url_for
+from flask import Blueprint, render_template, request
 
 from .. import clock, queries, secretstore, sync, tmdb
 from ..auth import login_required
@@ -97,22 +97,6 @@ def upcoming_view():
         grouped=sorted(grouped.items()),
         days=days,
     )
-
-QUICK_LIMIT = 8
-
-@bp.route("/search/quick")
-@login_required
-def search_quick():
-    term = (request.args.get("q") or "").strip()[:100]
-    if not term:
-        return jsonify(titles=[], notes=[])
-    found = queries.library_search(term, QUICK_LIMIT)
-    for part in found.values():
-        for item in part:
-            item["url"] = url_for(
-                "shows.detail" if item["kind"] == "tv" else "movies.detail", **{
-                    "show_id" if item["kind"] == "tv" else "movie_id": item["id"]})
-    return jsonify(titles=found["titles"], notes=found["notes"])
 
 @bp.route("/search")
 @login_required

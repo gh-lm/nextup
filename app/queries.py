@@ -385,29 +385,6 @@ def known_ids():
         {row["movie_id"] for row in db.query("SELECT movie_id FROM tracked_movie")},
     )
 
-def library_search(term, limit):
-    like = "%" + term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-    found = {"titles": [], "notes": []}
-    for kind, table, name, link, joined in (
-        ("tv", "show", "name", "show_id", "tracked_show"),
-        ("movie", "movie", "title", "movie_id", "tracked_movie"),
-    ):
-        rows = db.query(
-            f"SELECT t.id, t.{name} AS name, t.overview, "
-            f"(t.{name} LIKE ? ESCAPE '\\') AS in_title "
-            f"FROM {table} t JOIN {joined} j ON j.{link} = t.id "
-            f"WHERE t.{name} LIKE ? ESCAPE '\\' OR t.overview LIKE ? ESCAPE '\\' "
-            f"ORDER BY t.{name} COLLATE NOCASE LIMIT ?",
-            (like, like, like, limit),
-        )
-        for row in rows:
-            found["titles" if row["in_title"] else "notes"].append(
-                {"id": row["id"], "title": row["name"], "kind": kind})
-    for part in found.values():
-        part.sort(key=lambda item: item["title"].lower())
-        del part[limit:]
-    return found
-
 def provider_names(row):
     value = row["providers"] if "providers" in row.keys() else None
     return [line for line in (value or "").split("\n") if line]
