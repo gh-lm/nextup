@@ -390,7 +390,19 @@
   </div>
   <div class="bento-col">
   <section class="panel" id="accent">
-    <div class="panel-head"><h2>Accent colour</h2></div>
+    <div class="panel-head"><h2>Colours</h2></div>
+    <form data-autosave method="post" action="{{ url_for('settings.save_theme') }}">
+      <div class="swatches" role="radiogroup" aria-label="Background">
+        {% for key, label in backgrounds %}
+          <label class="swatch swatch-bg swatch-bg-{{ key }}">
+            <input type="radio" name="theme" value="{{ key }}"
+                   {% if theme == key %}checked{% endif %} aria-label="{{ label }}">
+            <span title="{{ label }}"></span>
+          </label>
+        {% endfor %}
+      </div>
+      <button class="btn btn-block mt-14" type="submit">Apply background</button>
+    </form>
     <form data-autosave method="post" action="{{ url_for('settings.save_accent') }}">
       <div class="swatches">
         {% for key, label, hex in accents %}

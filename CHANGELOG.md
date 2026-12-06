@@ -3,6 +3,11 @@
 All notable changes to Nextup are recorded here, newest first. Small releases
 made close together are described as one. Versions before 1.5.4 were first kept in a different Git repository. They were added here afterwards, with their original release dates.
 
+## [1.7.4], 2026-12-06
+
+- **Search pops over the page.** The box in the top bar now lists matches from your own list as you type, without leaving the page. Clicking back into the box brings the same list up again. Names that contain the word come first, then a thin line, then shows and movies where the word is only in the description. Enter still searches TMDB.
+- **Choose the background.** Settings offers Grey, Black, Brown, Navy, Light, White and Cream. Grey is the new default and the highlighted menu items are grey instead of brown. The accent colours are unchanged.
+
 ## [1.7.3], 2026-11-06
 
 - **Nothing to set up by hand.** Nextup now gives its data folder to its own user when it starts, so the first start no longer fails with a permission error and there is no `chown` step. It still runs as that user, not root.

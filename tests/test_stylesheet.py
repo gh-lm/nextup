@@ -93,10 +93,9 @@ def test_controls_have_an_edge_you_can_actually_see():
 def test_a_quiet_button_is_still_a_button():
     assert declarations(stylesheet(), ".btn-quiet").get("border-color") != "transparent"
 
-def test_the_stylesheet_is_dark_only():
+def test_the_background_is_chosen_not_guessed_from_the_system():
     css = stylesheet()
     assert "prefers-color-scheme" not in css
-    assert "data-theme" not in css
     assert declarations(css, ":root").get("color-scheme") == "dark"
 
 def test_a_note_is_a_quiet_strip_not_a_banner():
