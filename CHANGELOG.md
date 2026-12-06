@@ -6,6 +6,7 @@ made close together are described as one. Versions before 1.5.4 were first kept 
 ## [1.7.5], 2026-12-06
 
 - **Back to how 1.7.3 looked and worked.** The pop-over search and the background choice from 1.7.4 are removed. The colours and the search box are as they were in 1.7.3.
+- The image now installs available security updates when it is built.
 
 ## [1.7.4], 2026-12-06
 
